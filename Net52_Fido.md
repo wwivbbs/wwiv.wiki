@@ -1,1 +1,126 @@
-TBD
+# Experimental FIDO Support Instructions
+
+***
+
+Net52 (aka the native network stack in WWIV 5.2) recently started supporting
+Fido Technology Network (FTN) as well as the traditional WWIVnet style
+networking.  
+
+The bridge to FTN is implemented in ```networkf```.  networkf handles importing
+from a FTN packet or bundle into a WWIVnet style packet (S*.net or local.net).
+
+## Setup
+
+Using INIT, you need to create a new network type.  Change the type to Fido (the default
+is WWIVnet), by pressing the space bar to toggle the type.
+
+You must name your network. This name will be used as the domain for both
+WWIVnet binkp transfers as well as later on when ```networkb``` (the wwiv
+binkp'ish transport command) supports FTN.
+
+You must leave your node number as 1 for Fido.  It's not used externally
+and is needed by the WWIV networking tools to properly import and export
+packets.
+
+You may use any directory for the Directory, typically these are located
+beneath the WWIV home directory and named after the network.
+
+Now move down to Settings to configure the default settings for this network. 
+After that you can add addresses that you will connect to, and customize the 
+settings for that specific node.
+
+Example:
+```
+┌─────────────────────────────────────────── Network Configuration; Net #4 ┐
+│ Net Type  : Fido                                                         │
+│ Net Name  : wwivnet-ftn                                                  │
+│ Node #    : 1                                                            │
+│ Directory : ftn\                                                         │
+│ Settings  : [Enter to Edit]                                              │
+│ Addresses : [Enter to Edit]                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+These are the default settings for all nodes in this network.  In this example
+I'm using D'Bridge as my FTN mailer.  My inbound and outbound directories
+map to those in D'Bridge.  The temp directories are relative to the network
+directory defined on the previous screen.
+
+Note: So far only ATTACH has been tested, and only with D'Bridge.
+```
+┌──────────────────────────────────────────────────────── Network Settings ┐
+│ FTN Address  : 11:1/211                                                  │
+│ Inbound Dir  : C:\db\inbound\                                            │
+│ Temp In Dir  : temp\                                                     │
+│ Temp Out Dir : temp\                                                     │
+│ Outbound Dir : C:\db\outbound\                                           │
+│ NetMail Dir  : C:\db\messages\                                           │
+│ BadPacket Dir: badpackets\                                               │
+│ Mailer       : NetMail (ATTACH)         Max Arc Size : 0                 │
+│ Transport    : Directory                Max Pkt Size : 0                 │
+│ Packet Type  : FSC-0039 Type 2+         Bundle Status: Immediate         │
+│ Compression  : ZIP                                                       │
+│ Packet PW    : PASSWORD                                                  │
+│ AreaFix PW   : PASSWORD                                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+One the Addresses page, you can select the address from the list.  You may
+also press A to add an address or D to delete an address.
+
+Example:
+```
+┌──── Select Address ┐
+│ 11:1/100           │
+└────────────────────┘
+```
+
+Here's where you need to set the compression type if needed.  Only ZIP or
+ARC is currently supported.  Also if you use compression, please delete
+your ```data/archivers.dat``` file once so that the commandline for unzip
+will be updated to include the ```-j``` option (or just add that in yourself).
+
+The packet password is what you and your uplink have defined.  It should be
+all upper case.
+
+** NOTE: AreaFix isn't implemented yet. Neither is the max size fields.
+
+Example:
+```
+┌─────────────────────────────────────────────────────── Address: 11:1/100 ┐
+│ Packet Type  : FSC-0039 Type 2+                                          │
+│ Compression  : ZIP                                                       │
+│ Packet PW    : PASSWORD                                                  │
+│ AreaFix PW   : PASSWORD                                                  │
+│ Max Arc Size : 0                                                         │
+│ Max Pkt Size : 0                                                         │
+│ Bundle Status: Normal                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+
+
+### What works?
+
+* Directory transport (i.e. copy the bundle into a directory).
+* ATTACH mailer (i.e. create *.MSG file in the netmail dir as a file attach).
+
+### What may work
+
+* FLO mailer support. It's not tested.
+* ARC compression support (not tested, only ZIP)
+
+### What doesn't work
+
+* AreaFix
+* NetMail
+* Compression other than ZIP or ARC
+* max packet sizes
+* Multiple packets per bundle (we make 1 bundle per packet)
+* 5d Addressing
+* Packet type other than 2+
+
+### What did we test with
+
+* D'Bridge
+* Manually copying packets to MysticBBS
