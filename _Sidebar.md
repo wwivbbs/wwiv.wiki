@@ -1,3 +1,3 @@
 ###[History of WWIV](wwivhistory)
-###[Net52_Fido](Net52 Native Fido)
+###[Net52 Native Fido](Net52_Fido)
 ###[Back to Wiki Home](Home)
