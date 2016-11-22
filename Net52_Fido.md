@@ -98,7 +98,21 @@ Example:
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
+## Adding subs.
 
+You add subs normally.  To enable it for networking, use (J) from BoardEdit to add a network.
+Add the FTN network as your would any other.  Instead of a WWIVnet subtype, you will
+add it using the ECHOTAG.  You will need to manually create a file called nECHOTAG.net
+(where ECHOTAG is the echo tag for the networked message area) in your network directory.
+This file contains all of the fidonet addresses to export this message area to. 
+
+If your uplink is 11:1/100 and your ECHOTAG is ```WWIV_TEST``` then your file
+will be named ```nWWIV_TEST.net``` and will contain the follow line:
+
+
+```
+11:1/100
+```
 
 ### What works?
 
