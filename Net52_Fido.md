@@ -139,7 +139,6 @@ If you have more than 1 FTN network, you'll need to select the network from the 
 ### What doesn't work
 
 * AreaFix
-* NetMail
 * Compression other than ZIP or ARC
 * max packet sizes
 * Multiple packets per bundle (we make 1 bundle per packet)
