@@ -83,11 +83,19 @@ will be updated to include the ```-j``` option (or just add that in yourself).
 The packet password is what you and your uplink have defined.  It should be
 all upper case.
 
+Routing in FTN now works, uou need to define a route string for nodes
+  in the address list in INIT for the network.  The format is space
+  separated list of routes.  A route is a partial address ending in *
+  as a wildcard. Optionally starting with ! to be a negative match.
+  Example "11:* !11:2/*" would match everything in zone 11, except
+  for everything in net 11:2/*.
+
 ** NOTE: AreaFix isn't implemented yet. Neither is the max size fields.
 
 Example:
 ```
 ┌─────────────────────────────────────────────────────── Address: 11:1/100 ┐
+│ Routes       : 11:*                                                      │
 │ Packet Type  : FSC-0039 Type 2+                                          │
 │ Compression  : ZIP                                                       │
 │ Packet PW    : PASSWORD                                                  │
