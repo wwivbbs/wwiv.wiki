@@ -47,6 +47,7 @@ map to those in D'Bridge.  The temp directories are relative to the network
 directory defined on the previous screen.
 
 Note: So far only ATTACH has been tested, and only with D'Bridge.
+
 ```
 ┌──────────────────────────────────────────────────────── Network Settings ┐
 │ FTN Address  : 11:1/211                                                  │
@@ -69,6 +70,7 @@ One the Addresses page, you can select the address from the list.  You may
 also press A to add an address or D to delete an address.
 
 Example:
+
 ```
 ┌──── Select Address ┐
 │ 11:1/100           │
@@ -133,6 +135,23 @@ Username (zone:net/node) @999
 
 If you have more than 1 FTN network, you'll need to select the network from the list.
 
+## Command Line Tools
+
+WWIV networking has the following command line tools:
+
+| command | description  |
+|--|--|
+| network1 | moves mail from p*.net to local.net or s*.net |
+| network2 | moves mail from local.net into wwiv's message bases |
+| network3 | creates bbsdata.* and checks network consistency |
+| networkb | WWIVnet binkp tool (like binkd, but only for WWIVnet |
+| networkc | Cleanup tool, runs network{1-3} as needed. |
+| networkf | WWIV FTN tool, imports mail from FTN bundles to s32675.net or exports s32765.net to FTN bundles. |
+
+
+## Current Status
+
+FTN support is still in experimental status, however it's being nominally used on several systems.  Here's the most recent known state.
 
 ### What works?
 
