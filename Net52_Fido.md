@@ -130,7 +130,7 @@ FTN Netmail works much like WWIVnet netmail. The difference is addressing. The f
 (right now, this will change to become easier) is:
 
 ```
-Username (zone:net/node) @999
+Username (zone:net/node) @32765
 ```
 
 If you have more than 1 FTN network, you'll need to select the network from the list.
@@ -156,11 +156,14 @@ FTN support is still in experimental status, however it's being nominally used o
 ### What works?
 
 * Directory transport (i.e. copy the bundle into a directory).
-* ATTACH mailer (i.e. create *.MSG file in the netmail dir as a file attach).
+* ATTACH mailer (tested with D'Bridge) (i.e. create *.MSG file in the netmail dir as a file attach).
+* FLO mailer support (tested with NetworkB and IREX)
+* Using NetworkB to call out to MysticBBS's MIS
+* Using NetworkB to call out to BinkD (D'Bridge)
+
 
 ### What may work
 
-* FLO mailer support. It's not tested.
 * ARC compression support (not tested, only ZIP)
 
 ### What doesn't work
@@ -175,4 +178,5 @@ FTN support is still in experimental status, however it's being nominally used o
 ### What did we test with
 
 * D'Bridge
+* MysticBBS's MIS
 * Manually copying packets to MysticBBS
