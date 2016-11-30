@@ -139,8 +139,9 @@ If you have more than 1 FTN network, you'll need to select the network from the 
 
 WWIV networking has the following command line tools:
 
-| command | description  |
-|--|--|
+
+| command | description |
+| ------- | ----------- |
 | network1 | moves mail from p*.net to local.net or s*.net |
 | network2 | moves mail from local.net into wwiv's message bases |
 | network3 | creates bbsdata.* and checks network consistency |
