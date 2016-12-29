@@ -12,7 +12,5 @@ Everything in 5.3 is the same ideas from 5.2, carried over to 5.3.  5.1 saw the 
 * Improve test coverage, especially for networking code.
 * Improve Linux Support so it’s a first class platform in all respects.
 
-The Mechanics for 5.2 will follow the process outlined on GitHub wiki here: 
-WIKI: wwiv_releases_and_versioning
 
 Here is the [Query](https://github.com/wwivbbs/wwiv/issues?q=is%3Aopen+is%3Aissue+milestone%3A%225.3+%28Networking%2FModernization%2FLinux%29%22) for 5.3 targeted bugs
