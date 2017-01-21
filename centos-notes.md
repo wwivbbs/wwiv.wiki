@@ -1,3 +1,5 @@
+This will give us the debug symbols for the lib* packages and install the devtoolset that has gcc 4.9.2
+
 ```
 edit /etc/yum.repos.d/CentOS-Debuginfo.repo
 # change enabled=1
