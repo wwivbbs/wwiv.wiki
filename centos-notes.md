@@ -10,6 +10,7 @@ get epl from http://dl.fedoraproject.org/pub/epel/
 To install:
 ```
 rpm -Uvh epel-release*rpm
+yum install jsoncpp
 ```
 Install cmake using ghettoforge-plus
 
