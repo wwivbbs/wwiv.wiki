@@ -1,7 +1,6 @@
-# WWIV Releases and Versioning 
-_Current Proposal (and plan of record)_  
 Created: _2015-11-30_  
 Revised: _2018_6_12_
+<br>
 Rushfan (wwiv@)  
 ***
 
