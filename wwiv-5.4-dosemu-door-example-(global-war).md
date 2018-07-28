@@ -53,8 +53,20 @@ cd\
 war /w T:\chain.txt
 ```
 
-* In $HOME/.dosemurc make sure you have the following
+* In $HOME/.dosemurc make sure you have the following.  I couldn't get the ifdef u_serial to work, so I did this instead by hard coding it.
 ```
+$_com1 = "virtual"
+```
+
+Here's the whole file:
+```
+$_sound = (0)
+$_cpu = "80586"
+$_hogthreshold = (10)
+$_dpmi_base = (0x10000000)
+$_external_char_set = "cp437"
+$_internal_char_set = "cp437"
+$_layout = "us"
 $_com1 = "virtual"
 ```
 
