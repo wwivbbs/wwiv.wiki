@@ -26,6 +26,8 @@ N) Age limit    : 0 - 255
 set -x
 
 # %1 is drop file
+# %2 is socket handle                                                                                               
+
 declare -r DROPFILE_PATH=$1
 declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})
 declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})
