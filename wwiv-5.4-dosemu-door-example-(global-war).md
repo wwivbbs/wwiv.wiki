@@ -25,14 +25,12 @@ N) Age limit    : 0 - 255
 #!/bin/bash
 set -x
 
-echo "cmdline: $1 $2 $3"
 # %1 is drop file
 declare -r DROPFILE_PATH=$1
 declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})
 declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})
 declare -r DOOR_DIR=/bbs/doors/gw
 cd ${DOOR_DIR}
-cp ${DROPFILE_PATH} ${DOOR_DIR}/${DROPFILE_NAME}
 unix2dos ${DROPFILE_PATH}
 
 # D: is door path
@@ -41,6 +39,7 @@ export DOSDRIVE_D=${DOOR_DIR}
 export DOSDRIVE_T=${BBS_TEMPDIR}
 socat -d -d - EXEC:${DOOR_DIR}/gw2.sh,pty
 ```
+*Notice the call to socat, that creates the PTY for the stdio door type*
 
 * gw2.sh
 ```
