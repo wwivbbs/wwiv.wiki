@@ -1,0 +1,92 @@
+* Make sure Native STDIO is set to YES
+```
+Editing Chain # 1                                                             
+
+A) Description  : gw
+B) Filename     : bash -x  /bbs/doors/gw/gw.sh %C
+C) SL           : 10
+D) AR           : None.
+E) ANSI         : Optional
+F) DOS Interrupt: NOT Used
+G) Win32 FOSSIL : No
+H) Native STDIO : Yes
+I) Launch From  : BBS Root Directory
+J) Local only   : No
+K) Multi user   : No
+L) Registered by: AVAILABLE
+M) Usage        : 29
+N) Age limit    : 0 - 255
+
+(Q=Quit) Which (A-N,R,[,]) :  
+```
+
+* Here's gw.sh
+```
+#!/bin/bash
+set -x
+
+echo "cmdline: $1 $2 $3"
+# %1 is drop file
+declare -r DROPFILE_PATH=$1
+declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})
+declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})
+declare -r DOOR_DIR=/bbs/doors/gw
+cd ${DOOR_DIR}
+cp ${DROPFILE_PATH} ${DOOR_DIR}/${DROPFILE_NAME}
+unix2dos ${DROPFILE_PATH}
+
+# D: is door path
+# T: is TEMP path
+export DOSDRIVE_D=${DOOR_DIR}
+export DOSDRIVE_T=${BBS_TEMPDIR}
+socat -d -d - EXEC:${DOOR_DIR}/gw2.sh,pty
+```
+
+* gw2.sh
+```
+#!/bin/bash
+dosemu -f ~/.dosemurc gw.bat
+```
+
+* gw.bat
+```
+D:
+cd\
+war /w T:\chain.txt
+```
+
+* In $HOME/.dosemurc
+```
+$_com1 = "virtual"
+```
+
+* In autoexec.bat
+```
+unix -s DOSDRIVE_D
+unix -s DOSDRIVE_T
+if "%DOSDRIVE_D%" == "" goto nodrived
+if "%DOSDRIVE_T%" == "" goto nodrived
+lredir del d: > nul
+lredir del t: > nul
+rem D is door path, T is temp 
+lredir d: linux\fs%DOSDRIVE_D%
+lredir t: linux\fs%DOSDRIVE_T%
+goto good
+:nodrived
+echo "missing DOSDRIVE_(D|T)"
+exitemu
+:good
+rem uncomment to load another bitmap font
+rem loadhi display con=(vga,437,2)
+rem mode con codepage prepare=((850) z:\cpi\ega.cpx)
+mode con codepage select 437
+chcp 437
+lredir e: linux\fs/media/cdrom c
+unix -s DOSEMU_VERSION
+echo "Welcome to wwiv dosemu %DOSEMU_VERSION%!"
+unix -e
+
+```
+
+
+
