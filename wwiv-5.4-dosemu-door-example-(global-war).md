@@ -37,15 +37,10 @@ unix2dos ${DROPFILE_PATH}
 # T: is TEMP path
 export DOSDRIVE_D=${DOOR_DIR}
 export DOSDRIVE_T=${BBS_TEMPDIR}
-socat -d -d - EXEC:${DOOR_DIR}/gw2.sh,pty
+socat -d -d - EXEC:"dosemu -f /home/wwiv/.dosemurc gw.bat",pty
+
 ```
 *Notice the call to socat, that creates the PTY for the stdio door type*
-
-* gw2.sh
-```
-#!/bin/bash
-dosemu -f ~/.dosemurc gw.bat
-```
 
 * gw.bat
 ```
