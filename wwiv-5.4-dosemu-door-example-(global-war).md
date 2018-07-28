@@ -1,4 +1,4 @@
-* Make sure Native STDIO is set to YES
+* Make sure Native STDIO is set to NO
 ```
 Editing Chain # 1                                                             
 
