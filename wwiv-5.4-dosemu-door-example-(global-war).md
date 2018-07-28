@@ -3,13 +3,13 @@
 Editing Chain # 1                                                             
 
 A) Description  : gw
-B) Filename     : /bbs/doors/gw/gw.sh %C
+B) Filename     : /bbs/doors/gw/gw.sh %C %H
 C) SL           : 10
 D) AR           : None.
 E) ANSI         : Optional
 F) DOS Interrupt: NOT Used
 G) Win32 FOSSIL : No
-H) Native STDIO : Yes
+H) Native STDIO : No
 I) Launch From  : BBS Root Directory
 J) Local only   : No
 K) Multi user   : No
@@ -30,6 +30,8 @@ declare -r DROPFILE_PATH=$1
 declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})
 declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})
 declare -r DOOR_DIR=/bbs/doors/gw
+declare	-r SOCKET_HANDLE=$2
+
 cd ${DOOR_DIR}
 unix2dos ${DROPFILE_PATH}
 
@@ -37,10 +39,10 @@ unix2dos ${DROPFILE_PATH}
 # T: is TEMP path
 export DOSDRIVE_D=${DOOR_DIR}
 export DOSDRIVE_T=${BBS_TEMPDIR}
-socat -d -d - EXEC:"dosemu -f /home/wwiv/.dosemurc gw.bat",pty
+socat -d -d FD:${SOCKET_HANDLE} EXEC:"dosemu -f /home/wwiv/.dosemurc gw.bat",pty
 
 ```
-*Notice the call to socat, that creates the PTY for the stdio door type*
+*Notice the call to socat, that creates the PTY from the socket handle*
 
 * gw.bat
 ```
@@ -49,12 +51,12 @@ cd\
 war /w T:\chain.txt
 ```
 
-* In $HOME/.dosemurc
+* In $HOME/.dosemurc make sure you have the following
 ```
 $_com1 = "virtual"
 ```
 
-* In autoexec.bat
+* In autoexec.bat (here's my last half of the file)
 ```
 unix -s DOSDRIVE_D
 unix -s DOSDRIVE_T
