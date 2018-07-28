@@ -58,8 +58,16 @@ war /w T:\chain.txt
 $_com1 = "virtual"
 ```
 
-* In autoexec.bat (here's my last half of the file)
+* autoexec.bat
 ```
+@echo off
+rem autoexec.bat for DOSEMU + FreeDOS
+path z:\bin;z:\gnu;z:\dosemu
+set HELPPATH=z:\help
+set TEMP=c:\tmp
+blaster
+prompt $P$G
+
 unix -s DOSDRIVE_D
 unix -s DOSDRIVE_T
 if "%DOSDRIVE_D%" == "" goto nodrived
@@ -86,5 +94,6 @@ unix -e
 
 ```
 
+* config.sys (no change from the default)
 
 
