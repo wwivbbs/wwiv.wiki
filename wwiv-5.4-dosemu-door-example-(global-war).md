@@ -3,7 +3,7 @@
 Editing Chain # 1                                                             
 
 A) Description  : gw
-B) Filename     : bash -x  /bbs/doors/gw/gw.sh %C
+B) Filename     : /bbs/doors/gw/gw.sh %C
 C) SL           : 10
 D) AR           : None.
 E) ANSI         : Optional
