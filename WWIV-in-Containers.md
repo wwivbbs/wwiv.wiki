@@ -13,7 +13,8 @@ To run WWIV in containers, we'll want to sort out a few things.
    1. config.dat/config.ovr in the root.
    1. config.ovr in the root
    1. INI files
-   1. WWIVnet directories
+   1. WWIVnet directories (p/nets/)
+   1. DOORS directory (p/doors/)
 1. What is ephemeral
    1. The binaries
    1. readfile files, documentation
