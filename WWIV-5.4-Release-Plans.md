@@ -21,7 +21,7 @@ scripting support with it's own BASIC interpreter.
 * Improve Linux Support so it’s a first class platform in all respects.
 * Continue to improve code quality, clean up old code, etc.
 * Improve test coverage, especially for networking code.
-* Internet Protocol Support (Get email to and from the BBS working again, also get NNTP support a first class citizen in WWIV)
+* Internet Protocol Support (get NNTP support a first class citizen in WWIV)
 
 
 
