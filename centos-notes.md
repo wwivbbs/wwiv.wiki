@@ -1,6 +1,4 @@
-This will give us the debug symbols for the lib* packages and install the devtoolset that has gcc 5.3 (or anything 4.9.2 or newer is fine, but 5 is better)
-
-// Note, tried with devtoolset-7, but cl32 failed to build. devtoolset-4 seems to work.
+This will give us the debug symbols for the lib* packages and install the devtoolset that has gcc 7 (or anything 6.3 or newer is fine, but 7 or 8 is better)
 
 Install jsoncpp from fedora's rhel7 mirror
 See https://centos.pkgs.org/7/epel-x86_64/jsoncpp-0.10.5-2.el7.x86_64.rpm.html
