@@ -30,15 +30,15 @@ sudo yum update
 edit /etc/yum.repos.d/CentOS-Debuginfo.repo
 # change enabled=1
 
-sudo yum -y install yum-utils centos-release-scl scl-utils-build devtoolset-4  git ncurses-devel rh-git29
+sudo yum -y install yum-utils centos-release-scl scl-utils-build devtoolset-7  git ncurses-devel rh-git29 cmake3
 
 debuginfo-install libgcc-4.8.5-11.el7.x86_64 libstdc++-4.8.5-11.el7.x86_64
 
 # Start using SCL now to use the newer GCC
 
-scl enable devtoolset-4 rh-git29 bash
+scl enable devtoolset-7 rh-git29 bash
 
-# Check the version of cmake with ```cmake --version```
+# Check the version of cmake3 with ```cmake3 --version```
 
 # Check the version of gcc with ```gcc --version```
 
