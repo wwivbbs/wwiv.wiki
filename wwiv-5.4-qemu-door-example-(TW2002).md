@@ -148,88 +148,89 @@ TERM=linux qemu-system-i386 -localtime freedos.img -hdb fat:ro:/tmp/tw2002 -para
 
 Contents of tw2002.sh that will be the file we call in the chain
 
-`#!/bin/bash`
-`#`
-`# Tradewars 2002 chain`
-`#`
+#!/bin/bash
+#
+# Tradewars 2002 chain
+#
 
-`trap "echo" SIGHUP SIGINT SIGTERM`
+trap "echo" SIGHUP SIGINT SIGTERM
 
-`unset DISPLAY`
+unset DISPLAY
 
-`declare -r NODE=`
-`declare -r DROPFILE_PATH=`
-`declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})`
-`declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})`
-`declare -r SOCKET_HANDLE=`
+declare -r NODE=$1
+declare -r DROPFILE_PATH=$2
+declare -r DROPFILE_NAME=$(basename ${DROPFILE_PATH})
+declare -r BBS_TEMPDIR=$(dirname ${DROPFILE_PATH})
+declare -r SOCKET_HANDLE=$3
 
-`SIZE_INFO=$(stty size) `
-`read -r ROWS COLS <<< "${SIZE_INFO}"`
+SIZE_INFO=$(stty size) 
+read -r ROWS COLS <<< "${SIZE_INFO}"
 
-`if [ ${ROWS} -lt 25 -o ${COLS} -lt 80 ]`
-`then`
-    `echo`
-    `echo -e "\e[31;1mWARNING\e[0m"`
-    `echo`
-    `echo -e "Columns: \e[33;1m${COLS}\e[0m"`
-    `echo -e "Lines  : \e[33;1m${ROWS}\e[0m"`
-    `echo`
-    `echo -e "Trade Wars 2002 requires a \e[32;1mminimum 80x25\e[0m display."`
-    `echo "Please adjust your terminal to 80x25 and try again."`
-    `echo`
-    `echo "If you are using SyncTERM, make sure you have your"`
-    `echo "Screen Mode explicitly set to 80x25, not \"Current\""`
-    `echo`
-    `echo "Thanks."`
-    `echo `
-    `echo "-- "`
-    `echo "The Management"`
-    `sleep 2`
-`else`
-    `#`
-    `# Create our batch file drop that has our info and runs after startup`
-    `#`
-    `echo "c:\doors\tw2002\tw2002.exe TWNODE=${NODE}" > ${BBS_TEMPDIR}/rundoor.bat`
-    `echo "halt >NUL" >> ${BBS_TEMPDIR}/rundoor.bat`
-    `unix2dos ${BBS_TEMPDIR}/rundoor.bat > /dev/null 2>&1`
+if [ ${ROWS} -lt 25 -o ${COLS} -lt 80 ]
+then
+    echo
+    echo -e "\e[31;1mWARNING\e[0m"
+    echo
+    echo -e "Columns: \e[33;1m${COLS}\e[0m"
+    echo -e "Lines  : \e[33;1m${ROWS}\e[0m"
+    echo
+    echo -e "Trade Wars 2002 requires a \e[32;1mminimum 80x25\e[0m display."
+    echo "Please adjust your terminal to 80x25 and try again."
+    echo
+    echo "If you are using SyncTERM, make sure you have your"
+    echo "Screen Mode explicitly set to 80x25, not \"Current\""
+    echo
+    echo "Thanks."
+    echo 
+    echo "-- "
+    echo "The Management"
+    sleep 2
+else
+    #
+    # Create our batch file drop that has our info and runs after startup
+    #
+    echo "c:\doors\tw2002\tw2002.exe TWNODE=${NODE}" > ${BBS_TEMPDIR}/rundoor.bat
+    echo "halt >NUL" >> ${BBS_TEMPDIR}/rundoor.bat
+    unix2dos ${BBS_TEMPDIR}/rundoor.bat > /dev/null 2>&1
 
-    `# we need to convert the chain.txt file to DOS format.  TW doesn't like unix files`
-    `unix2dos ${BBS_TEMPDIR}/chain.txt > /dev/null 2>&1`
+    # we need to convert the chain.txt file to DOS format.  TW doesn't like unix files
+    unix2dos ${BBS_TEMPDIR}/chain.txt > /dev/null 2>&1
 
-    `#`
-    `# combinations I've tested so far (all testing in SyncTERM)`
-    `#`
-    `# the export TERM is so qemu sees a term type at startup (it defaults to "dumb")`
+    #
+    # combinations I've tested so far (all testing in SyncTERM)
+    #
+    # the export TERM is so qemu sees a term type at startup (it defaults to "dumb")
 
-    `# This one is a mess ( TERM type looks decent, but socat isn't really responding`
-    `# and the ANSI painting isn't very good)`
-    `#export TERM=ansi`
-    `#socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses",pty `
+    # This one is a mess ( TERM type looks decent, but socat isn't really responding
+    # and the ANSI painting isn't very good)
+    #export TERM=ansi
+    #socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses",pty 
 
-    `# This one is a mess ( TERM type is ugly and socat isn't really responding)`
-    `#export TERM=linux`
-    `#socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses",pty `
+    # This one is a mess ( TERM type is ugly and socat isn't really responding)
+    #export TERM=linux
+    #socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses",pty 
 
-    `# Looks the best, but the sgabios device sends a lot of extra characters that make it unplayable`
-    `# plus input response is really slow (or nonexistent)`
-    `#export TERM=ansi`
-    `#socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -nographic -device sga",pty `
+    # Looks the best, but the sgabios device sends a lot of extra characters that make it unplayable
+    # plus input response is really slow (or nonexistent)
+    #export TERM=ansi
+    #socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -nographic -device sga",pty 
 
-    `# Looks the best, but the sgabios device sends a lot of extra characters that make it unplayable`
-    `# plus input response is really slow (or nonexistent, basically input gets lost or hard to see)`
-    `#export TERM=linux`
-    `#socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -nographic -device sga",pty `
+    # Looks the best, but the sgabios device sends a lot of extra characters that make it unplayable
+    # plus input response is really slow (or nonexistent, basically input gets lost or hard to see)
+    #export TERM=linux
+    #socat -d -d FD:${SOCKET_HANDLE} EXEC:"qemu-system-i386 -localtime freedos.img -hdb fat\:ro\:${BBS_TEMPDIR} -parallel none -monitor none -nographic -device sga",pty 
 
-    `# Actually works the best from a playability perspective, but the ANSI write out to curses `
-    `# isn't clearing properly so the display is usually garbled`
-    `# This is the most straightforward and "works" and probably has the best chance of `
-    `# being "fixable"`
-    `export TERM=ansi`
-    `qemu-system-i386 -localtime freedos.img -hdb fat:ro:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses`
+    # Actually works the best from a playability perspective, but the ANSI write out to curses 
+    # isn't clearing properly so the display is usually garbled
+    # This is the most straightforward and "works" and probably has the best chance of 
+    # being "fixable"
+    export TERM=ansi
+    qemu-system-i386 -localtime freedos.img -hdb fat:ro:${BBS_TEMPDIR} -parallel none -monitor none -serial none -curses
 
-    `# Old dosemu version, kept around for historical reasons`
-    `#dosemu -f ${WWIV_DIR}/.dosemurc_msdos -I "dosbanner 0" -E "tw2002.bat ${NODE}" 2>/dev/null `
-`fi`
+    # Old dosemu version, kept around for historical reasons
+    #dosemu -f ${WWIV_DIR}/.dosemurc_msdos -I "dosbanner 0" -E "tw2002.bat ${NODE}" 2>/dev/null 
+fi
+
 
 Chain setup
 A) Description  : TW2002 v3.09
