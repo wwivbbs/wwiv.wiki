@@ -1,66 +1,52 @@
+* So here is a basic setup that's gotten me close.  It still doesn't quite work because either the display is funky (the ANSI characters are not cleanly being handled, especially for screen clears) or the user input is super slow in responding, or there's too much extra input streaming through (like when the sgabios device is used).
+
 install qemu-system-x86
-
+```
 	aptitude install qemu-system-x86
-
+```
 create disk image
-
+```
 	https://en.wikibooks.org/wiki/QEMU/FreeDOS
-
 	qemu-img create -f raw freedos.img 100M
-
+```
 Download and Install FreeDOS
-
+```
 	wget http://www.freedos.org/download/download/FD12CD.iso
-
 	qemu-system-i386 -localtime freedos.img -cdrom FD12CD.iso -boot d -curses
-
 	Install to harddisk
-
 	Language
-
 	Yes - Continue with install
-
 	Partition C:
-
 		Large Disk support: NO (our OS disk is only 100MB)
-
 		Create Primary DOS partition
-
 	Reboot
-
 	Install to harddisk
-
 	Language
-
 	Erase and Format
-
 	Keyboard Layout
-
 	Base packages only
-
 	yes- Install (wait)
-
 	return to DOS
-
 	shutdown
+```
 
+install the sgabios display device
+```sudo apt-get install sgabios```
 
 Set up fdconfig.sys and autoexec.bat
 
  For editing the fdconfig.sys and autoexec.bat, I HIGHLY recommend mounting the image file locally.  It's a LOT easier to use vim, nano, whatever than it is to try to use freeDOS' editor
 
 to mount directly, as root:
-
- mount -t msdos -o loop,offset=32256 /bbs/wwiv/freedos.img  /media
-
+```
+ mount -t msdos -o loop,offset=32256 freedos.img  /media
  vim /media/fdconfig.sys
-
  vim /media/autoexec.bat
-
  umount /media
-
+```
 
 Contents of fdconfig.sys
+```
 SWITCHES=/F /N
 SET DOSDIR=C:\FDOS
 
@@ -75,11 +61,12 @@ DOSDATA=UMB
 DEVICE=C:\FDOS\BIN\JEMMEX.EXE NOEMS X=TEST I=TEST NOVME NOINVLPG
 REM DEVICEHIGH=C:\FDOS\BIN\NANSI.SYS
 SHELLHIGH=C:\FDOS\BIN\COMMAND.COM C:\FDOS\BIN /E:1024 /P=C:\AUTOEXEC.BAT
-
+```
 
 
 
 contents of autoexec.bat
+```
 SET DOSDIR=C:\FDOS
 
 !COUNTRY=001,858,C:\FDOS\BIN\COUNTRY.SYS
@@ -124,30 +111,31 @@ set OS_NAME=FreeDOS
 set OS_VERSION=1.2
 
 d:\rundoor.bat
+```
 
 
+Set up your Doors directory inside the qemu image
+Use the DPMI version of TW2002
+We can either copy the file into the qemu image, or make it available 
+using the fat:rw:/directory
 
-# Set up your Doors directory inside the qemu image
-# Use the DPMI version of TW2002
-# We can either copy the file into the qemu image, or make it available 
-# using the fat:rw:/directory
-
-# to mount directly, as root:
-mount -t msdos -o loop,offset=32256 /bbs/wwiv/freedos.img  /media
+to mount directly, as root:
+```
+mount -t msdos -o loop,offset=32256 freedos.img  /media
 then copy in the 2002V309-DPMI.ZIP to /media
 then umount /media
+```
 
-# To put in a directory and mount inside of qemu as a fat volume
-# make a /tmp/tw2002 directory, then boot your VM
-# this will put /tmp/tw2002 as D: inside the VM
+To put in a directory and mount inside of qemu as a fat volume make a /tmp/tw2002 directory, then boot your VM this will put /tmp/tw2002 as D: inside the VM
+```
 TERM=linux qemu-system-i386 -localtime freedos.img -hdb fat:ro:/tmp/tw2002 -parallel none -serial none -curses
-
+```
 
 
 
 
 Contents of tw2002.sh that will be the file we call in the chain
-
+```
 #!/bin/bash
 #
 # Tradewars 2002 chain
@@ -230,9 +218,10 @@ else
     # Old dosemu version, kept around for historical reasons
     #dosemu -f ${WWIV_DIR}/.dosemurc_msdos -I "dosbanner 0" -E "tw2002.bat ${NODE}" 2>/dev/null 
 fi
-
+```
 
 Chain setup
+```
 A) Description  : TW2002 v3.09
 B) Filename     : tw2002.sh %N %C %H
 C) SL           : 255
@@ -247,10 +236,12 @@ K) Multi user   : Yes
 L) Registered by: GRANITEPENGUIN
 M) Usage        : 224
 N) Age limit    : 0 - 255
-
+```
 I've fiddled with F and H so far.  F doesn't seem to matter, and haven't tried Fossil at all
 
-Tedit setup
+Edit setup
+
+```
 Node number: 1
 <A> Path to Data files  : <Default Directory>
 <B> Path to Drop file   : d:\
@@ -261,3 +252,4 @@ Node number: 1
 <G> Override port Addr  : 03F8
 <H> Override port IRQ   : 4
 <I> I/O Type            : Standard
+```
