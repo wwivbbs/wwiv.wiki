@@ -1,5 +1,7 @@
 * So here is a basic setup that's gotten me close.  It still doesn't quite work because either the display is funky (the ANSI characters are not cleanly being handled, especially for screen clears) or the user input is super slow in responding, or there's too much extra input streaming through (like when the sgabios device is used).
 
+Hopefully someone else will have some better luck, and this may very well work for someone else's door; TW2002 may just be hosed.
+
 install qemu-system-x86
 ```
 	aptitude install qemu-system-x86
