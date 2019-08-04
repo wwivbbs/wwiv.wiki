@@ -25,4 +25,4 @@ scripting support with it's own BASIC interpreter.
 
 
 
-Here is the [Query](https://github.com/wwivbbs/wwiv/issues?q=is%3Aopen+is%3Aissue+milestone%3A%225.4+%28Networking+and+Linux%29%22) for 5.3 targeted bugs
+Here is the [Query](https://github.com/wwivbbs/wwiv/issues?q=is%3Aopen+is%3Aissue+milestone%3A%225.4+%28Networking+and+Linux%29%22) for 5.4 targeted bugs
