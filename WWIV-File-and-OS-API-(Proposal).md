@@ -5,11 +5,10 @@ package: wwiv.file
 
 ## Open File
 ```
-opt = wwiv.file.open_options()
-opt.loc = "gfiles"
+opt = wwiv.file.open_options("GFILES")
 wwiv.file.open(opt, NAME)
 ```
-- opt.loc is one of:
+- first option is location, and is one of:
   - "GFILES": anything allowed
   - "MENU": any *.ans, *.msg, *.b&w allowed 
 - NAME is filename
@@ -46,16 +45,18 @@ package wwiv.os
 ## Execute command
 
 ```
-opt = wwiv.os.exec_options()
+opt = wwiv.os.exec_options("DOOR32", "TEMP", "chain.txt")
 opt.type = "DOOR32"
 opt.dropfile = "chain.txt"
 opt.dir = "TEMP"
 ```
-- type is one of "DOOR32", "STDIO", "FOSSIL"
-- dropfile is one of "CHAIN.TXT", "DOOR.SYS"
+Options are (in order): 
+- TYPE (one of "DOOR32", "STDIO", "FOSSIL")
+- DIR
 - dir is one of
   - "TEMP": Temp directory for node
   - "BBS" : BBS Root Directory
+- DROPFILE (one of "CHAIN.TXT", "DOOR.SYS")
 
 wwiv.exec(opt, cmd)
 ```
