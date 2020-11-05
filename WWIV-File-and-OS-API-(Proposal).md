@@ -6,12 +6,13 @@ package: wwiv.file
 ## Open File
 ```
 opt = wwiv.file.open_options("GFILES")
-wwiv.file.open(opt, NAME)
+wwiv.file.open(opt, NAME, MODE)
 ```
 - first option is location, and is one of:
   - "GFILES": anything allowed
   - "MENU": any *.ans, *.msg, *.b&w allowed 
 - NAME is filename
+- MODE is "R" or "W" for read or write
 - returns value a wwiv.file.handle.
 
 ## Read lines of a file into collection.
