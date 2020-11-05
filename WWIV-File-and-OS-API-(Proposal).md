@@ -15,6 +15,15 @@ wwiv.file.open(opt, NAME, MODE)
 - MODE is "R" or "W" for read or write
 - returns value a wwiv.file.handle.
 
+## Read lines of a file into string.
+
+```
+s = wwiv.file.readintostring(handle)
+```
+- handle is a file handler created from wwiv.file.open
+- returns all of the lines from handle as a string
+
+
 ## Read lines of a file into collection.
 
 ```
@@ -25,16 +34,10 @@ wwiv.file.readlines(handle, l)
 - l is an empty list
 - reads all of the lines from handle into l
 
-## Get file info
+## Get file last modified
 ```
-info = wwiv.file.info(handle);
-```
-- handle is a file handler created from wwiv.file.open
-- returns  wwiv file info.
-
-## Use file info
-```
-t = info.last_modified()
+opt = wwiv.file.open_options("GFILES")
+wwiv.file.last_modified(opt, NAME)
 ```
 - returns the last modified time as a unix time_t value
 
