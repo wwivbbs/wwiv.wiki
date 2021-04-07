@@ -25,3 +25,6 @@ Some examples:
 * Color schemes
 * Box chars?
 
+# Proposal
+
+We will add a menuset metadata file, named ```menuset.json``` in the menu directory to contain settings for this menuset.  WWIVconfig will support configuring this file using a new (S)ettings command on the menu list for each menuset.
